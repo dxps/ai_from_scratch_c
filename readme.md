@@ -44,6 +44,22 @@ cmake -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug
 cmake --build build-debug
 ```
 
+### Build and run a single listing
+
+```bash
+cmake --build build --target ch01_001_perceptron
+./build/bin/ch01_001_perceptron
+```
+
+Or use the helper script, which also lists what is available:
+
+```bash
+scripts/run.sh                       # list every listing
+scripts/run.sh ch01_001_perceptron   # build + run that one
+scripts/run.sh listings/ch01/001_perceptron.c   # path form also accepted
+BUILD_TYPE=Debug scripts/run.sh ch01_001_perceptron
+```
+
 ### Build everything at once
 
 ```bash
