@@ -1,6 +1,6 @@
-# NeuralCore
-
 Working through [*AI from Scratch in C*](https://rvembedded.com/books/ai-from-scratch-in-c/) by Rich Vembedded — building the fundamental pieces of modern AI (perceptron → MLP → CNN → RNN/LSTM → attention → transformer → GPT, RL, RLHF, LoRA, quantization, MoE) as plain C99 programs with no dependencies beyond the C standard library and libm.
+
+<br/>
 
 ## Layout
 
@@ -9,7 +9,7 @@ The book's style is *one self-contained C file per listing*. This repo keeps tha
 ```
 listings/
   ch01/
-    001_perceptron.c
+    004_Anding.c
   ch02/
     ...
 scripts/
@@ -18,6 +18,8 @@ CMakeLists.txt    # one executable per listings/**/*.c
 ```
 
 Each `.c` file is independent — no shared headers, no cross-listing linkage. If common pieces (tensor ops, MLP, tokenizer, …) become worth factoring out later, they can be promoted into a small `core/` library in a follow-up pass.
+
+<br/>
 
 ## Build
 
@@ -55,7 +57,7 @@ Or use the helper script, which also lists what is available:
 
 ```bash
 scripts/run.sh                       # list every listing
-scripts/run.sh ch01_001_perceptron   # build + run that one
+scripts/run.sh ch01_001_perceptron                  # build + run that one
 scripts/run.sh listings/ch01/001_perceptron.c   # path form also accepted
 BUILD_TYPE=Debug scripts/run.sh ch01_001_perceptron
 ```
@@ -77,11 +79,15 @@ Taken from the book's Appendix B:
 - `-O2` for release, sanitizers for debug
 - **Never** `-ffast-math` — the gradient checks in later chapters will fail.
 
+<br/>
+
 ## Adding a new listing
 
 1. Drop the file under `listings/chNN/NNN_name.c`.
-2. Re-run CMake (or let `CONFIGURE_DEPENDS` pick it up on the next build).
-3. The target name is the path with `/` → `_` and without the `.c`.
+2. Run it with `scripts/run.sh` <br/>
+   The script reconfigures CMake, picks up the new file, builds the single target, and executes it.
+
+The target name is the path with `/` → `_` and without the `.c` — e.g. `listings/ch02/002_mlp.c` → `ch02_002_mlp`. `scripts/run.sh` with no argument lists them all.
 
 ## License
 
