@@ -27,6 +27,8 @@ int main(void)
     float lr = 0.1f; // learning rate
     int epoch, s, i;
 
+    printf("epoch  errors   w0      w1      b\n");
+    printf("-----  ------   ------  ------  ------\n");
     for (epoch = 0; epoch < 20; epoch++)
     {
         int errors = 0;
@@ -45,7 +47,7 @@ int main(void)
             }
         }
 
-        printf("epoch %2d errros=%d w0=%.2f w1=%.2f b=%.2f \n",
+        printf("%5d  %6d   %-6.2f  %-6.2f  %6.2f \n",
                epoch + 1, errors, p.w[0], p.w[1], p.b);
 
         if (errors == 0)

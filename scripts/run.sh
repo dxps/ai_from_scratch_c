@@ -64,6 +64,8 @@ fi
 cmake -S . -B "$BUILD_DIR" -DCMAKE_BUILD_TYPE="$BUILD_TYPE" >/dev/null
 cmake --build "$BUILD_DIR" --target "$ARG" --parallel
 
+HEADER="---------- $ARG ----------"
 echo
-echo "----- $ARG -----"
+echo "$HEADER"
 "$BUILD_DIR/bin/$ARG"
+printf '%*s\n' "${#HEADER}" '' | tr ' ' '-'
