@@ -1,10 +1,12 @@
-Working through [*AI from Scratch in C*](https://rvembedded.com/books/ai-from-scratch-in-c/) by Rich Vembedded — building the fundamental pieces of modern AI (perceptron → MLP → CNN → RNN/LSTM → attention → transformer → GPT, RL, RLHF, LoRA, quantization, MoE) as plain C99 programs with no dependencies beyond the C standard library and libm.
+Working through [_AI from Scratch in C_](https://rvembedded.com/books/ai-from-scratch-in-c/) by Rich Vembedded — building the fundamental pieces of modern AI (perceptron → MLP → CNN → RNN/LSTM → attention → transformer → GPT, RL, RLHF, LoRA, quantization, MoE) as plain C99 programs with no dependencies beyond the C standard library and libm.
+
+I happily purchased the book to show appreciation and support the author's efforts.
 
 <br/>
 
 ## Layout
 
-The book's style is *one self-contained C file per listing*. This repo keeps that:
+The book's style is _one self-contained C file per listing_. This repo keeps that:
 
 ```
 listings/
