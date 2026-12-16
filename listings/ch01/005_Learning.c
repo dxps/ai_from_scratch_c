@@ -8,7 +8,7 @@ typedef struct
 
 static float step_fn(float z)
 {
-    return z >= 0.0 ? 1.0f : 0.0f;
+    return z >= 0.0f ? 1.0f : 0.0f;
 }
 
 static float forward(const Perceptron *p, float x0, float x1)
@@ -20,7 +20,7 @@ static float forward(const Perceptron *p, float x0, float x1)
 int main(void)
 {
     // training data: AND gate
-    float X[4][2] = {{0, 0}, {0.1}, {1, 0}, {1, 1}};
+    float X[4][2] = {{0, 0}, {0, 1}, {1, 0}, {1, 1}};
     float T[4] = {0, 0, 0, 1};
 
     Perceptron p = {.w = {0.0f, 0.0f}, .b = 0.0f};
@@ -47,8 +47,8 @@ int main(void)
             }
         }
 
-        printf("%5d  %6d   %-6.2f  %-6.2f  %6.2f \n",
-               epoch + 1, errors, p.w[0], p.w[1], p.b);
+        printf("%5d  %6d   %-6.2f  %-6.2f  %6.2f \n", epoch + 1, errors, p.w[0],
+               p.w[1], p.b);
 
         if (errors == 0)
         {
@@ -60,10 +60,8 @@ int main(void)
     // verify
     printf("\nVerification:\n");
     for (s = 0; s < 4; s++)
-        printf("  %.0f AND %.0f = %.0f  (expected %.0f) \n",
-               X[s][0], X[s][1],
-               forward(&p, X[s][0], X[s][1]),
-               T[s]);
+        printf("  %.0f AND %.0f = %.0f  (expected %.0f) \n", X[s][0], X[s][1],
+               forward(&p, X[s][0], X[s][1]), T[s]);
 
     return 0;
 }

@@ -4,6 +4,12 @@ I happily purchased the book to show appreciation and support the author's effor
 
 <br/>
 
+## Prerequisites
+
+Have `cmake` installed (at leat on macOS, using `brew install cmake`).
+
+<br/>
+
 ## Layout
 
 The book's style is _one self-contained C file per listing_. This repo keeps that:
